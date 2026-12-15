@@ -733,7 +733,7 @@
 
   if (kittyEl && kittyRig) {
     const PERCH_SELECTORS = [
-      { sel: ".hero-frame", align: "right", inset: 22 },
+      { sel: ".hero-frame", align: "right", mobileAlign: "center", inset: 26 },
       { sel: ".color-catalog", align: "right", inset: 22 },
       { sel: ".price-card", align: "right", inset: 18 },
       { sel: ".order-cta-box", align: "right", inset: 24 },
@@ -757,15 +757,21 @@
       const kittyW = kittyEl.offsetWidth || 118;
       const kittyH = kittyEl.offsetHeight || 92;
       const docW = document.documentElement.clientWidth;
+      const isMobile = window.innerWidth <= 920;
+      const align = isMobile && perch.mobileAlign ? perch.mobileAlign : perch.align;
 
-      // Baseline y = 92 inside viewBox 122 so paws & body sit flush on element's top border
-      const perchBaseline = kittyH * (92 / 122);
-      const rawX =
-        perch.align === "left"
-          ? rect.left + window.scrollX + perch.inset
-          : rect.right + window.scrollX - kittyW - perch.inset;
+      // Baseline y = 89 inside viewBox 122 so body bottom (92) and paws rest squarely on border
+      const perchBaseline = kittyH * (89 / 122);
+      let rawX;
+      if (align === "center") {
+        rawX = rect.left + window.scrollX + (rect.width - kittyW) / 2;
+      } else if (align === "left") {
+        rawX = rect.left + window.scrollX + perch.inset;
+      } else {
+        rawX = rect.right + window.scrollX - kittyW - perch.inset;
+      }
       const x = Math.max(6, Math.min(docW - kittyW - 6, rawX));
-      const y = Math.max(76, rect.top + window.scrollY - perchBaseline + 4);
+      const y = Math.max(4, rect.top + window.scrollY - perchBaseline);
 
       if (!animateHop) {
         kittyEl.classList.add("is-instant");
