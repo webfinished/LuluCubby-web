@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Lulu Cubby — Crochet hecho a mano: fundas para libros, marcapáginas de flor, amigurumis y bolsos tejidos en tonos pastel. Encargos por Instagram @lulu_cubby_.">
+  <meta name="theme-color" content="#FADCE6">
+  <title>Lulu Cubby — Crochet hecho a mano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a href="#contenido-principal" class="skip-link">Ir al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Lulu Cubby — Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="17" fill="#FADCE6" stroke="#E8A9C0" stroke-width="1.5" />
+            <path
+              d="M18 9.2c1.6 0 2.8 1.5 2.5 3.1 1.5-.8 3.4-.1 3.9 1.4.5 1.5-.3 3.1-1.8 3.6 1.5.5 2.3 2.1 1.8 3.6-.5 1.5-2.4 2.2-3.9 1.4.3 1.6-.9 3.1-2.5 3.1s-2.8-1.5-2.5-3.1c-1.5.8-3.4.1-3.9-1.4-.5-1.5.3-3.1 1.8-3.6-1.5-.5-2.3-2.1-1.8-3.6.5-1.5 2.4-2.2 3.9-1.4-.3-1.6.9-3.1 2.5-3.1Z"
+              fill="#FFF9FB" stroke="#C95B81" stroke-width="1.4" stroke-linejoin="round" />
+            <circle cx="18" cy="17.3" r="2.6" fill="#F4B6C9" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Lulu Cubby</span>
+          <span class="brand-sub">Crochet hecho a mano</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#precios" class="nav-link">Precios</a>
+        <a href="#como-pedir" class="nav-link">Cómo pedir</a>
+        <a href="#comentarios" class="nav-link">Comentarios</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/lulu_cubby_/" target="_blank" rel="noopener noreferrer"
+          class="btn btn--rose btn--sm">
+          <span>Pedir por Insta</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav"
+          aria-label="Abrir menú de navegación">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Pequeñas piezas de crochet tejidas a mano con mimo</h1>
+          <p class="hero-lead">
+            Fundas para tus libros, marcapáginas de flor en espiral, amigurumis y bolsos personalizados en los colores que tú elijas.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn--rose">Ver catálogo</a>
+            <a href="#como-pedir" class="btn btn--soft">Cómo hacer un pedido</a>
+          </div>
+        </div>
+
+        <figure class="hero-showcase">
+          <div class="hero-frame">
+            <img src="assets/funda-corazon-rosa.jpg"
+              alt="Funda de crochet blanca con puntilla, bolsillo de corazón rosa pastel y marcapáginas de flor a juego"
+              width="1100" height="826" fetchpriority="high">
+          </div>
+          <figcaption class="hero-caption">Funda con corazón rosa pastel y marcapáginas a juego</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogo" class="section section--white">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <h2 class="section-title">Catálogo</h2>
+            <p class="section-subtitle" id="catalog-subtitle">
+              Pulsa en una categoría para ver todas las piezas disponibles.
+            </p>
+          </div>
+          <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+        </header>
+
+        <div class="category-cover-grid" id="category-cover-grid"></div>
+
+        <div class="catalog-opened-bar" id="catalog-opened-bar" hidden>
+          <button type="button" class="btn btn--soft btn--sm" id="back-categories-btn">
+            Volver a categorías
+          </button>
+          <div class="filter-bar" role="tablist" aria-label="Cambiar de categoría" id="category-filters"></div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid" hidden></div>
+
+        <div class="color-catalog" aria-labelledby="colors-heading">
+          <div class="color-catalog-head">
+            <h3 id="colors-heading">Catálogo de colores disponibles</h3>
+            <p id="color-selection-note">
+              Elige cualquiera de estos tonos para personalizar tu pedido o combínalos entre sí.
+            </p>
+          </div>
+          <div class="colors-grid" id="colors-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista de precios -->
+    <section id="precios" class="section section--blush">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <h2 class="section-title">Lista de precios</h2>
+            <p class="section-subtitle">
+              Tarifas orientativas de cada tipo de pieza tejida a mano bajo pedido.
+            </p>
+          </div>
+        </header>
+
+        <div class="prices-grid" id="prices-grid"></div>
+
+        <p class="prices-note">
+          * El precio final puede variar ligeramente según tamaño o detalles personalizados; te lo confirmo por Instagram antes de empezar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cómo hacer un pedido -->
+    <section id="como-pedir" class="section section--white">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <h2 class="section-title">Cómo hacer un pedido</h2>
+            <p class="section-subtitle">Todos los encargos se gestionan directamente por mensaje privado de Instagram.</p>
+          </div>
+        </header>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3 class="step-title">Elige tu pieza y colores</h3>
+            <p class="step-desc">
+              Mira el catálogo y piensa qué modelo te gusta y en qué colores pastel o tonos lo imaginas. Si es una funda, apunta las medidas de tu libro o e-reader.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3 class="step-title">Escríbeme por Instagram</h3>
+            <p class="step-desc">
+              Envíame un mensaje directo a <strong>@lulu_cubby_</strong> con la foto o el nombre de la pieza. Te confirmo el precio final y los colores disponibles.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3 class="step-title">Lo tejo para ti</h3>
+            <p class="step-desc">
+              Una vez confirmado el pedido, empiezo a tejerlo puntada a puntada. Cuando esté listo te envío foto del resultado y acordamos el envío o entrega.
+            </p>
+          </li>
+        </ol>
+
+        <div class="order-cta-box">
+          <div>
+            <h3>¿Ya tienes una idea en mente?</h3>
+            <p>Escríbeme sin compromiso y diseñamos tu pieza juntas.</p>
+          </div>
+          <a href="https://www.instagram.com/lulu_cubby_/" target="_blank" rel="noopener noreferrer"
+            class="btn btn--rose">
+            Enviar mensaje a @lulu_cubby_
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comentarios -->
+    <section id="comentarios" class="section section--blush">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <h2 class="section-title">Comentarios</h2>
+            <p class="section-subtitle">¿Ya tienes una pieza de Lulu Cubby o quieres dejar un mensajito? Me encantará leerte.</p>
+          </div>
+        </header>
+
+        <div class="comments-layout">
+          <form class="comment-form" id="comment-form" novalidate>
+            <h3 class="comment-form-title">Deja tu comentario</h3>
+
+            <div class="field">
+              <label for="comment-name">Tu nombre</label>
+              <input type="text" id="comment-name" name="name" placeholder="Ej. Marta" maxlength="50" required>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Valoración</span>
+              <div class="rating-picker" id="rating-picker" role="radiogroup" aria-label="Valoración de 1 a 5 corazones">
+                <button type="button" class="heart-btn is-selected" data-rating="1" aria-label="1 de 5">♥</button>
+                <button type="button" class="heart-btn is-selected" data-rating="2" aria-label="2 de 5">♥</button>
+                <button type="button" class="heart-btn is-selected" data-rating="3" aria-label="3 de 5">♥</button>
+                <button type="button" class="heart-btn is-selected" data-rating="4" aria-label="4 de 5">♥</button>
+                <button type="button" class="heart-btn is-selected" data-rating="5" aria-label="5 de 5">♥</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="comment-text">Tu mensaje</label>
+              <textarea id="comment-text" name="message" rows="4"
+                placeholder="Cuéntame qué te ha parecido tu pieza o qué te gustaría ver en el catálogo..."
+                maxlength="400" required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn--rose">Publicar comentario</button>
+              <span class="form-feedback" id="comment-feedback" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="comments-feed" id="comments-feed" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section section--white">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <h2 class="section-title">Contacto</h2>
+            <p class="section-subtitle">Si tienes dudas sobre colores, medidas o envíos, aquí me encuentras.</p>
+          </div>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-card contact-card--pink">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </div>
+            <h3>Instagram (pedidos y novedades)</h3>
+            <p>La forma más rápida de hacer tu pedido y ver los últimos trabajos recién salidos de la aguja.</p>
+            <a href="https://www.instagram.com/lulu_cubby_/" target="_blank" rel="noopener noreferrer"
+              class="btn btn--rose btn--sm">
+              Ir a @lulu_cubby_
+            </a>
+          </div>
+
+          <div class="contact-card contact-card--lilac">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <h3>Correo electrónico</h3>
+            <p id="contact-email-note">
+              Para consultas largas, colaboraciones o encargos especiales.
+            </p>
+            <div class="contact-email-slot" id="contact-email-slot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Lulu Cubby</strong>
+        <span>Crochet hecho a mano · <a href="https://www.instagram.com/lulu_cubby_/" target="_blank"
+            rel="noopener noreferrer">@lulu_cubby_</a></span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#precios">Precios</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#comentarios">Comentarios</a>
+        <button type="button" class="footer-admin-btn" id="open-admin-btn">
+          Gestionar catálogo (Lulu)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox para ampliar producto -->
+  <div id="photo-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="modal-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-box">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Cerrar vista ampliada">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-body">
+        <span class="lightbox-cat" id="lightbox-cat"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-note"></p>
+        <div class="lightbox-footer">
+          <span class="lightbox-price" id="lightbox-price"></span>
+          <a href="https://www.instagram.com/lulu_cubby_/" target="_blank" rel="noopener noreferrer"
+            class="btn btn--rose btn--sm">
+            Pedir esta pieza por Insta
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel sencillo para que Lulu suba fotos y actualice el catálogo -->
+  <div id="admin-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" hidden>
+    <div class="modal-backdrop" id="admin-backdrop"></div>
+    <div class="admin-box">
+      <div class="admin-header">
+        <div>
+          <h3 id="admin-title">Panel de Lulu · Subir fotos al catálogo</h3>
+          <p>Añade nuevas piezas desde tu móvil u ordenador y pruébalas al instante.</p>
+        </div>
+        <button type="button" class="modal-close modal-close--inline" id="admin-close" aria-label="Cerrar panel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="admin-body">
+        <form id="admin-upload-form" class="admin-form">
+          <div class="field">
+            <label for="upload-photo">1. Elige una foto de tu galería</label>
+            <input type="file" id="upload-photo" accept="image/*" required>
+            <div class="upload-preview" id="upload-preview" hidden>
+              <img id="upload-preview-img" src="" alt="Vista previa de la foto seleccionada">
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="field">
+              <label for="upload-title">2. Nombre de la pieza</label>
+              <input type="text" id="upload-title" placeholder="Ej. Funda margaritas lila" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="upload-category">3. Categoría</label>
+              <select id="upload-category" required>
+                <option value="fundas">Fundas de libro</option>
+                <option value="marcapaginas">Marcapáginas</option>
+                <option value="amigurumis">Amigurumis</option>
+                <option value="bolsos-hogar">Bolsos shopper y hogar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="field">
+              <label for="upload-price">4. Precio (opcional)</label>
+              <input type="text" id="upload-price" placeholder="Ej. 18 € o Consultar" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="upload-note">5. Descripción breve</label>
+              <input type="text" id="upload-note" placeholder="Colores, tamaño o detalle especial" maxlength="160">
+            </div>
+          </div>
+
+          <div class="admin-actions">
+            <button type="submit" class="btn btn--rose btn--sm">Añadir al catálogo</button>
+            <span class="form-feedback" id="admin-feedback" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div class="admin-list-section">
+          <div class="admin-list-head">
+            <h4>Piezas en el catálogo</h4>
+            <button type="button" class="btn btn--soft btn--sm" id="export-catalog-btn">
+              Descargar catálogo actualizado
+            </button>
+          </div>
+          <p class="admin-hint">
+            Las fotos que subas aquí se ven al momento en tu dispositivo. Pulsa «Descargar catálogo actualizado» para obtener el archivo <code>catalogo-data.js</code> listo para subir y publicar para todo el mundo.
+          </p>
+          <ul class="admin-items-list" id="admin-items-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalogo-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+
+</html>
