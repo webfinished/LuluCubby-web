@@ -4,7 +4,7 @@
 
   const config = typeof LULU_CONFIG !== "undefined" ? LULU_CONFIG : {};
   const categories = typeof LULU_CATEGORIES !== "undefined" ? LULU_CATEGORIES : [];
-  const colors = typeof LULU_COLORS !== "undefined" ? LULU_COLORS : [];
+  const yarnLines = typeof LULU_YARN_LINES !== "undefined" ? LULU_YARN_LINES : [];
   const prices = typeof LULU_PRICES !== "undefined" ? LULU_PRICES : [];
   const defaultCatalog = typeof LULU_CATALOG !== "undefined" ? LULU_CATALOG : [];
 
@@ -66,7 +66,8 @@
   let catalogItems = loadCatalog();
   let commentsList = loadComments();
   let activeCategory = null;
-  let selectedColor = "";
+  let activeYarnId = yarnLines[0] ? yarnLines[0].id : "mediana";
+  let selectedColorKey = "";
   let selectedRating = 5;
   let pendingImageDataUrl = "";
   let lastFocusedEl = null;
@@ -226,6 +227,8 @@
   const catalogGrid = document.getElementById("catalog-grid");
   const catalogCount = document.getElementById("catalog-count");
   const catalogSubtitle = document.getElementById("catalog-subtitle");
+  const yarnTabsEl = document.getElementById("yarn-tabs");
+  const yarnSubtitleEl = document.getElementById("yarn-subtitle");
   const colorsGrid = document.getElementById("colors-grid");
   const colorSelectionNote = document.getElementById("color-selection-note");
 
@@ -380,30 +383,63 @@
 
   const renderColors = () => {
     if (!colorsGrid) return;
+    const activeYarn = yarnLines.find((y) => y.id === activeYarnId) || yarnLines[0];
+    if (!activeYarn) return;
+
+    if (yarnTabsEl) {
+      yarnTabsEl.innerHTML = "";
+      yarnLines.forEach((line) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.role = "tab";
+        const isCurrent = line.id === activeYarn.id;
+        tab.className = `yarn-tab${isCurrent ? " is-active" : ""}`;
+        tab.setAttribute("aria-selected", String(isCurrent));
+        tab.textContent = `${line.label} (${line.colors.length})`;
+        tab.addEventListener("click", () => {
+          activeYarnId = line.id;
+          renderColors();
+        });
+        yarnTabsEl.appendChild(tab);
+      });
+    }
+
+    if (yarnSubtitleEl) {
+      yarnSubtitleEl.textContent = activeYarn.subtitle || "";
+    }
+
     colorsGrid.innerHTML = "";
-    colors.forEach((col) => {
+    activeYarn.colors.forEach((col) => {
+      const colKey = `${activeYarn.id}:${col.code}`;
+      const isSelected = selectedColorKey === colKey;
+
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `color-swatch${selectedColor === col.name ? " is-selected" : ""}`;
-      btn.setAttribute("aria-pressed", String(selectedColor === col.name));
+      btn.className = `color-swatch${isSelected ? " is-selected" : ""}`;
+      btn.setAttribute("aria-pressed", String(isSelected));
 
       const dot = document.createElement("span");
       dot.className = "color-dot";
       dot.style.backgroundColor = col.hex;
-      dot.style.borderColor = col.border || "rgba(0,0,0,0.12)";
+      dot.style.borderColor = col.border || "rgba(0,0,0,0.14)";
       dot.setAttribute("aria-hidden", "true");
 
-      const name = document.createElement("span");
-      name.textContent = col.name;
+      const textWrap = document.createElement("span");
+      textWrap.className = "color-text";
+      const nameEl = document.createElement("strong");
+      nameEl.textContent = col.name;
+      const codeEl = document.createElement("small");
+      codeEl.textContent = col.code;
+      textWrap.append(nameEl, codeEl);
 
-      btn.append(dot, name);
+      btn.append(dot, textWrap);
       btn.addEventListener("click", () => {
-        selectedColor = selectedColor === col.name ? "" : col.name;
+        selectedColorKey = isSelected ? "" : colKey;
         renderColors();
         if (colorSelectionNote) {
-          colorSelectionNote.textContent = selectedColor
-            ? `Color elegido: ${selectedColor} · Indícamelo al hacer tu pedido por @lulu_cubby_.`
-            : "Elige cualquiera de estos tonos para personalizar tu pedido o combínalos entre sí.";
+          colorSelectionNote.textContent = selectedColorKey
+            ? `Color elegido: ${activeYarn.label} · ${col.code} (${col.name}) · Indícamelo al pedir por @lulu_cubby_.`
+            : "Elige el tipo de lana y pulsa un tono para ver su referencia exacta.";
         }
       });
       colorsGrid.appendChild(btn);
@@ -642,7 +678,7 @@
         title,
         category: uploadCategory.value || "fundas",
         price: (uploadPrice.value || "").trim() || "Consultar",
-        note: (uploadNote.value || "").trim() || "Hecho a mano bajo pedido.",
+        note: (uploadNote.value || "").trim() || "Hecho con mimo bajo pedido.",
         photo: pendingImageDataUrl,
       };
 
@@ -667,7 +703,7 @@
       const content =
         `const LULU_CONFIG = ${JSON.stringify(config, null, 2)};\n\n` +
         `const LULU_CATEGORIES = ${JSON.stringify(categories, null, 2)};\n\n` +
-        `const LULU_COLORS = ${JSON.stringify(colors, null, 2)};\n\n` +
+        `const LULU_YARN_LINES = ${JSON.stringify(yarnLines, null, 2)};\n\n` +
         `const LULU_PRICES = ${JSON.stringify(prices, null, 2)};\n\n` +
         `const LULU_CATALOG = ${JSON.stringify(catalogItems, null, 2)};\n`;
       const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
@@ -690,4 +726,114 @@
       closeAdminModal();
     }
   });
+
+  // Dynamic Crochet Kitty Mascot perched on page elements while scrolling
+  const kittyEl = document.getElementById("crochet-kitty");
+  const kittyRig = document.getElementById("kitty-rig");
+
+  if (kittyEl && kittyRig) {
+    const PERCH_SELECTORS = [
+      { sel: ".hero-frame", align: "right", inset: 22 },
+      { sel: ".color-catalog", align: "right", inset: 22 },
+      { sel: ".price-card", align: "right", inset: 18 },
+      { sel: ".order-cta-box", align: "right", inset: 24 },
+      { sel: ".comment-form", align: "right", inset: 18 },
+      { sel: ".contact-card--lilac", align: "right", inset: 18 },
+    ];
+
+    let activePerchIdx = -1;
+    let hopTimer = null;
+    let rafPending = false;
+
+    const getVisiblePerches = () =>
+      PERCH_SELECTORS.map((cfg) => {
+        const el = document.querySelector(cfg.sel);
+        if (!el || el.offsetParent === null) return null;
+        return { ...cfg, el };
+      }).filter(Boolean);
+
+    const placeKittyOn = (perch, animateHop = false, direction = "down") => {
+      const rect = perch.el.getBoundingClientRect();
+      const kittyW = kittyEl.offsetWidth || 118;
+      const kittyH = kittyEl.offsetHeight || 92;
+      const docW = document.documentElement.clientWidth;
+
+      // Baseline y = 92 inside viewBox 122 so paws & body sit flush on element's top border
+      const perchBaseline = kittyH * (92 / 122);
+      const rawX =
+        perch.align === "left"
+          ? rect.left + window.scrollX + perch.inset
+          : rect.right + window.scrollX - kittyW - perch.inset;
+      const x = Math.max(6, Math.min(docW - kittyW - 6, rawX));
+      const y = Math.max(76, rect.top + window.scrollY - perchBaseline + 4);
+
+      if (!animateHop) {
+        kittyEl.classList.add("is-instant");
+      } else {
+        kittyEl.classList.remove("is-instant");
+      }
+
+      kittyEl.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+      kittyEl.classList.add("is-ready");
+
+      if (animateHop) {
+        kittyRig.classList.remove("is-hopping-down", "is-hopping-up");
+        void kittyRig.offsetWidth;
+        kittyRig.classList.add(direction === "up" ? "is-hopping-up" : "is-hopping-down");
+        if (hopTimer) window.clearTimeout(hopTimer);
+        hopTimer = window.setTimeout(() => {
+          kittyRig.classList.remove("is-hopping-down", "is-hopping-up");
+        }, 650);
+      } else {
+        window.requestAnimationFrame(() => kittyEl.classList.remove("is-instant"));
+      }
+    };
+
+    const syncKittyToScroll = (allowHop = true) => {
+      const perches = getVisiblePerches();
+      if (perches.length === 0) return;
+
+      const focusY = window.scrollY + window.innerHeight * 0.38;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+
+      perches.forEach((p, idx) => {
+        const r = p.el.getBoundingClientRect();
+        const topDoc = r.top + window.scrollY;
+        const dist = Math.abs(topDoc - focusY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+
+      if (window.scrollY < 80) bestIdx = 0;
+
+      if (bestIdx !== activePerchIdx) {
+        const direction = activePerchIdx !== -1 && bestIdx < activePerchIdx ? "up" : "down";
+        const shouldHop = allowHop && activePerchIdx !== -1;
+        activePerchIdx = bestIdx;
+        placeKittyOn(perches[bestIdx], shouldHop, direction);
+      } else if (!allowHop) {
+        placeKittyOn(perches[bestIdx], false);
+      }
+    };
+
+    const onScrollOrResize = (allowHop) => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(() => {
+        rafPending = false;
+        syncKittyToScroll(allowHop);
+      });
+    };
+
+    window.addEventListener("scroll", () => onScrollOrResize(true), { passive: true });
+    window.addEventListener("resize", () => onScrollOrResize(false));
+    window.addEventListener("load", () => syncKittyToScroll(false));
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => syncKittyToScroll(false)).observe(document.body);
+    }
+    syncKittyToScroll(false);
+  }
 })();

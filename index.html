@@ -5,9 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Lulu Cubby — Crochet hecho a mano: fundas para libros, marcapáginas de flor, amigurumis y bolsos tejidos en tonos pastel. Encargos por Instagram @lulu_cubby_.">
-  <meta name="theme-color" content="#FADCE6">
-  <title>Lulu Cubby — Crochet hecho a mano</title>
+    content="Lulu Cubby — Crochet hecho con mimo: fundas para libros, marcapáginas de flor, amigurumis y bolsos tejidos en tonos pastel. Encargos por Instagram @lulu_cubby_.">
+  <meta name="theme-color" content="#F0E4E8">
+  <title>Lulu Cubby — Crochet hecho con mimo</title>
+  <link rel="icon" type="image/png" href="assets/favicon-lulu.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -22,18 +23,10 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand-link" aria-label="Lulu Cubby — Ir al inicio">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
-            <circle cx="18" cy="18" r="17" fill="#FADCE6" stroke="#E8A9C0" stroke-width="1.5" />
-            <path
-              d="M18 9.2c1.6 0 2.8 1.5 2.5 3.1 1.5-.8 3.4-.1 3.9 1.4.5 1.5-.3 3.1-1.8 3.6 1.5.5 2.3 2.1 1.8 3.6-.5 1.5-2.4 2.2-3.9 1.4.3 1.6-.9 3.1-2.5 3.1s-2.8-1.5-2.5-3.1c-1.5.8-3.4.1-3.9-1.4-.5-1.5.3-3.1 1.8-3.6-1.5-.5-2.3-2.1-1.8-3.6.5-1.5 2.4-2.2 3.9-1.4-.3-1.6.9-3.1 2.5-3.1Z"
-              fill="#FFF9FB" stroke="#C95B81" stroke-width="1.4" stroke-linejoin="round" />
-            <circle cx="18" cy="17.3" r="2.6" fill="#F4B6C9" />
-          </svg>
-        </span>
+        <img src="assets/logo-lulu-cubby.jpg" alt="Logotipo de Lulu Cubby" class="brand-logo" width="44" height="44">
         <span class="brand-text">
           <span class="brand-name">Lulu Cubby</span>
-          <span class="brand-sub">Crochet hecho a mano</span>
+          <span class="brand-sub">Crochet hecho con mimo</span>
         </span>
       </a>
 
@@ -68,7 +61,9 @@
     <section id="inicio" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-title">Pequeñas piezas de crochet tejidas a mano con mimo</h1>
+          <img src="assets/logo-lulu-cubby.jpg" alt="Lulu Cubby — gatito con libro de crochet"
+            class="hero-logo-badge" width="112" height="112">
+          <h1 class="hero-title">Pequeñas piezas de crochet hechas con mimo</h1>
           <p class="hero-lead">
             Fundas para tus libros, marcapáginas de flor en espiral, amigurumis y bolsos personalizados en los colores que tú elijas.
           </p>
@@ -115,11 +110,15 @@
 
         <div class="color-catalog" aria-labelledby="colors-heading">
           <div class="color-catalog-head">
-            <h3 id="colors-heading">Catálogo de colores disponibles</h3>
-            <p id="color-selection-note">
-              Elige cualquiera de estos tonos para personalizar tu pedido o combínalos entre sí.
-            </p>
+            <div>
+              <h3 id="colors-heading">Catálogo de colores disponibles</h3>
+              <p id="color-selection-note">
+                Elige el tipo de lana y pulsa un tono para ver su referencia exacta.
+              </p>
+            </div>
+            <div class="yarn-tabs" id="yarn-tabs" role="tablist" aria-label="Tipo de lana"></div>
           </div>
+          <p class="yarn-subtitle" id="yarn-subtitle"></p>
           <div class="colors-grid" id="colors-grid"></div>
         </div>
       </div>
@@ -292,9 +291,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>Lulu Cubby</strong>
-        <span>Crochet hecho a mano · <a href="https://www.instagram.com/lulu_cubby_/" target="_blank"
-            rel="noopener noreferrer">@lulu_cubby_</a></span>
+        <img src="assets/logo-lulu-cubby.jpg" alt="Logotipo de Lulu Cubby" class="footer-logo" width="48" height="48"
+          loading="lazy">
+        <div>
+          <strong>Lulu Cubby</strong>
+          <span>Crochet hecho con mimo · <a href="https://www.instagram.com/lulu_cubby_/" target="_blank"
+              rel="noopener noreferrer">@lulu_cubby_</a></span>
+        </div>
       </div>
 
       <div class="footer-links">
@@ -412,6 +415,129 @@
           <ul class="admin-items-list" id="admin-items-list"></ul>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Mascota gatito tejiendo crochet que acompaña el scroll -->
+  <div class="crochet-kitty" id="crochet-kitty" aria-hidden="true">
+    <div class="kitty-rig" id="kitty-rig">
+      <svg class="kitty-svg" viewBox="0 0 156 122" width="118" height="92" fill="none">
+        <defs>
+          <clipPath id="kitty-head-clip">
+            <path d="M36 52 C36 30, 50 20, 70 20 C90 20, 104 30, 104 52 C104 68, 91 75, 70 75 C49 75, 36 68, 36 52 Z" />
+          </clipPath>
+          <clipPath id="kitty-tail-clip">
+            <path d="M101 86 C115 84, 128 74, 127 58 C126 46, 117 42, 121 31 C124 23, 134 25, 134 34 C134 45, 141 51, 140 65 C139 82, 122 93, 102 93 Z" />
+          </clipPath>
+          <clipPath id="kitty-body-clip">
+            <path d="M40 92 C40 73, 51 64, 71 64 C91 64, 105 73, 106 92 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Colita a rayas melocotón y crema -->
+        <g class="kitty-tail">
+          <g clip-path="url(#kitty-tail-clip)">
+            <rect x="98" y="20" width="48" height="78" fill="#E5B59F" />
+            <path d="M112 36 L142 32 M112 48 L144 45 M114 60 L146 58 M112 72 L144 72 M104 84 L136 86"
+              stroke="#FCF4E9" stroke-width="4.6" stroke-linecap="round" />
+          </g>
+          <path d="M101 86 C115 84, 128 74, 127 58 C126 46, 117 42, 121 31 C124 23, 134 25, 134 34 C134 45, 141 51, 140 65 C139 82, 122 93, 102 93"
+            stroke="#523532" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </g>
+
+        <!-- Cuerpo sentado crema con mancha melocotón -->
+        <g class="kitty-body">
+          <g clip-path="url(#kitty-body-clip)">
+            <rect x="36" y="60" width="76" height="36" fill="#FCF4E9" />
+            <ellipse cx="97" cy="80" rx="15" ry="13" fill="#E5B59F" />
+          </g>
+          <path d="M40 92 C40 73, 51 64, 71 64 C91 64, 105 73, 106 92 Z"
+            stroke="#523532" stroke-width="3.2" stroke-linejoin="round" fill="none" />
+        </g>
+
+        <!-- Ovillito de lana rosa apoyado junto al gatito -->
+        <g class="kitty-yarn-ball">
+          <circle cx="129" cy="81" r="11" fill="#DBAABD" stroke="#523532" stroke-width="2.6" />
+          <path d="M121 77 C126 74, 133 75, 138 80 M120 83 C126 81, 132 83, 137 87 M126 71 C125 77, 127 84, 132 90"
+            stroke="#9B4566" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+          <path class="kitty-yarn-thread" d="M119 85 C110 91, 98 90, 88 85"
+            stroke="#B75B7E" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        </g>
+
+        <!-- Cabeza con las manchas exactas del logotipo -->
+        <g class="kitty-head">
+          <!-- Orejas -->
+          <path d="M42 35 L39 12 C39 9, 43 8, 46 10 L61 23 Z" fill="#E5B59F" stroke="#523532" stroke-width="3.2"
+            stroke-linejoin="round" />
+          <path d="M44 28 L43 16 L54 24 Z" fill="#F4C7BA" />
+
+          <path d="M98 35 L101 12 C101 9, 97 8, 94 10 L79 23 Z" fill="#E5B59F" stroke="#523532" stroke-width="3.2"
+            stroke-linejoin="round" />
+          <path d="M96 28 L97 16 L86 24 Z" fill="#F4C7BA" />
+
+          <!-- Carita crema + mancha superior melocotón con pico central -->
+          <g clip-path="url(#kitty-head-clip)">
+            <rect x="34" y="18" width="74" height="60" fill="#FCF4E9" />
+            <path d="M32 18 H108 V48 C96 47, 84 44, 70 36 C56 44, 44 47, 32 48 Z" fill="#E5B59F" />
+          </g>
+          <path d="M36 52 C36 30, 50 20, 70 20 C90 20, 104 30, 104 52 C104 68, 91 75, 70 75 C49 75, 36 68, 36 52 Z"
+            stroke="#523532" stroke-width="3.2" fill="none" />
+
+          <!-- Pelitos laterales -->
+          <path d="M37 42 L31 40 L36 47 M103 42 L109 40 L104 47" stroke="#523532" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+          <!-- Mofletes rositas -->
+          <ellipse cx="48" cy="57" rx="5.2" ry="3" fill="#F2BFC9" opacity="0.78" />
+          <ellipse cx="92" cy="57" rx="5.2" ry="3" fill="#F2BFC9" opacity="0.78" />
+
+          <!-- Ojos y parpadeo -->
+          <g class="kitty-eyes">
+            <ellipse cx="55" cy="50" rx="3.3" ry="4" fill="#523532" />
+            <circle cx="53.9" cy="48.5" r="1.2" fill="#FFFFFF" />
+            <ellipse cx="85" cy="50" rx="3.3" ry="4" fill="#523532" />
+            <circle cx="83.9" cy="48.5" r="1.2" fill="#FFFFFF" />
+          </g>
+
+          <!-- Naricita y boca -->
+          <ellipse cx="70" cy="53.5" rx="2.4" ry="1.8" fill="#523532" />
+          <path d="M65.5 57.5 C67 59.8, 69.5 58.6, 70 55.8 C70.5 58.6, 73 59.8, 74.5 57.5" stroke="#523532"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+          <!-- Bigotes -->
+          <path d="M40 53 L28 51 M40 58 L29 61 M100 53 L112 51 M100 58 L111 61" stroke="#523532" stroke-width="2.4"
+            stroke-linecap="round" />
+        </g>
+
+        <!-- Labor de crochet rosa colgando ligeramente sobre el borde -->
+        <g class="kitty-wip">
+          <path
+            d="M52 88 H82 V107 C79 111, 74 111, 72 107 C70 111, 64 111, 62 107 C60 111, 55 111, 52 107 Z"
+            fill="#F0DCE4" stroke="#523532" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M56 94 H78 M56 100 H78" stroke="#DBAABD" stroke-width="2.2" stroke-dasharray="3 3"
+            stroke-linecap="round" />
+        </g>
+
+        <!-- Patita izquierda sujetando el tejido -->
+        <g class="kitty-paw-left">
+          <ellipse cx="52" cy="88" rx="9" ry="7" fill="#FCF4E9" stroke="#523532" stroke-width="2.8" />
+          <path d="M49 91 V87 M54 91 V87" stroke="#523532" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- Patita derecha moviendo la aguja de ganchillo -->
+        <g class="kitty-paw-right">
+          <!-- Aguja de crochet -->
+          <path d="M72 80 L98 94" stroke="#B67B5B" stroke-width="4" stroke-linecap="round" />
+          <path d="M72 80 L98 94" stroke="#523532" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M72 80 C68 78, 67 82, 70 84" stroke="#523532" stroke-width="2.4" stroke-linecap="round"
+            fill="none" />
+          <!-- Lazadita rosa en la aguja -->
+          <circle cx="72" cy="83" r="3" stroke="#B75B7E" stroke-width="2" fill="none" />
+          <!-- Patita -->
+          <ellipse cx="86" cy="88" rx="9" ry="7" fill="#FCF4E9" stroke="#523532" stroke-width="2.8" />
+          <path d="M83 91 V87 M88 91 V87" stroke="#523532" stroke-width="2" stroke-linecap="round" />
+        </g>
+      </svg>
     </div>
   </div>
 
